@@ -15,9 +15,9 @@
 ### 個人專案與測試
 
 - **Studio Hub · Go、PostgreSQL**　團隊共用一筆影片生成點數。我把預扣點數和建立任務放進[同一筆交易](https://github.com/fagemx/studio-hub-demo/blob/5bf1b1a74592c868f092a2e1bca895f2b4b4e6a2/internal/engine/service.go#L503-L670)，[任務沒建成就不扣點](https://github.com/fagemx/studio-hub-demo/blob/5bf1b1a74592c868f092a2e1bca895f2b4b4e6a2/internal/engine/reservation_approval_test.go#L144-L196)。測試時，我對同一個帳戶[同時送出 50 筆請求](https://github.com/fagemx/studio-hub-demo/blob/5bf1b1a74592c868f092a2e1bca895f2b4b4e6a2/internal/billing/service_test.go#L70-L159)，確認餘額不會透支，帳本也對得上。
-- **SentinelOps · Python、FastAPI**　我讓 AI 維運助理先確認使用者有沒有要求變更，再開單。[本機測試](https://github.com/fagemx/sentinel-ops-demo/blob/69c3c75183a3f69e8cf8ab0970442f4b64b12b02/README.md?plain=1#L19-L29)裡，多開的單從 14 張減到 4 張。逐筆核對時，我發現[同一題連續三輪都填錯了設備](https://fagemx.github.io/cases/sentinel-ops/?via=rd#guard)。使用者指定的是 A，助理卻填了紀錄裡提到的 B。
-- **[ZeroField](https://fagemx.github.io/cases/zerofield/#merge) · Python**　編劇改了台詞，導演還能採用 AI 的運鏡建議。我把整頁的版本檢查改成[逐格比對](https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/table_edits.py#L139-L178)，同一格有衝突才請人選。
+- **SentinelOps · Python、FastAPI**　我試過讓 AI 維運助理在開單前，先確認使用者有沒有要求變更。[本機測試](https://github.com/fagemx/sentinel-ops-demo/blob/39135a6b62db03b465ec513ee1f7c54f19c45611/README.md?plain=1#L7-L21)裡，多開的單從 14 張降到 4 張。但我逐筆核對時發現，使用者指定的是 A，助理卻[連續三輪都填了日誌裡的 B](https://fagemx.github.io/cases/sentinel-ops/?via=rd#guard)。這條規則仍預設關閉。
+- **[ZeroField](https://fagemx.github.io/cases/zerofield/#merge) · Python**　編劇改了台詞，導演還能採用 AI 的運鏡建議。我把整頁的版本檢查改成[逐格比對](https://github.com/fagemx/ZeroField/commit/4ad9aa2ad9f9f3202a4b081f808600e0764a22c7)，[改到同一格](https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/tests/test_table_proposals.py#L72-L92)才請人選。
 
 我和 Claude Code、Codex 協作開發，自己審查程式、驗收結果。我把審查方法整理成 [Arch Skill](https://github.com/fagemx/arch-skill-public/blob/main/README.zh-TW.md)，附上[訂單重送的審查範例](https://github.com/fagemx/arch-skill-public/tree/main/evals/retry-review)。
 
-[模型微調與採用評估](https://github.com/fagemx/character-runtime-demo/blob/main/EVALUATION.md) · [edda 版本發布](https://github.com/fagemx/edda/releases)
+[模型微調與採用評估](https://github.com/fagemx/character-runtime-demo/blob/main/EVALUATION.md) · [edda 決策檢索評測](https://github.com/fagemx/edda/tree/main/evals/recall)
