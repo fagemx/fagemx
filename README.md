@@ -1,30 +1,23 @@
-# Kai Chen · AI 應用工程師
+## 陳凱法 · AI 應用工程師
 
-我在遊戲公司負責 AI 廣告製作工具和交件平台的前後端開發，也負責部署、教學和維護。設計師可以逐鏡改稿，主管能查每週交件量和影片成本。
+我在遊戲公司負責廣告製作工具的前後端開發、部署、教學和維護。**約 7 位設計師**用 [AdFactory](https://fagemx.github.io/cases/adfactory/?via=home) 從文案做到第一版粗剪。我也在 [片場工作檯](https://fagemx.github.io/cases/artbench/?via=fullstack#architecture) 加入版本管理，讓設計師能逐鏡選回舊稿。
 
-開源 AI 代理平台 **Okou** 已合併我提交的 [18 筆 PR](https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged)。其中一筆把任務清單從最多三次資料庫查詢改成[一次查完](https://fagemx.github.io/cases/okou/?via=fullstack#joins)，缺少代理名稱的紀錄也會保留。
+交件平台 [AD Growth](https://fagemx.github.io/cases/pgs-mis/?via=fde) 由我一人負責開發。我和主管確認計件規則，用 Python、PostgreSQL 整合 **5 款遊戲** 的製作表。兩位主管曾用它查交件和費用。AI 助理透過唯讀 MCP 查詢，和儀表板共用[同一份資料快照](https://fagemx.github.io/cases/pgs-mis/?via=fde#pipeline)。
 
-[作品集](https://fagemx.github.io/) · [企業導入](https://fagemx.github.io/fde/) · [AI 研發](https://fagemx.github.io/rd/) · [全端開發](https://fagemx.github.io/fullstack/) · [English](https://fagemx.github.io/en/)
+[作品集](https://fagemx.github.io/) · [AI 研發](https://fagemx.github.io/rd/) · [企業導入](https://fagemx.github.io/fde/) · [English](https://fagemx.github.io/en/)
 
-## 團隊實際使用的系統
+### 參與 Okou 開發 · [18 筆合併 PR](https://github.com/okou-ai/okou/pulls?q=is%3Apr+author%3Afagemx+is%3Amerged)
 
-- **[AD Growth](https://fagemx.github.io/cases/pgs-mis/?via=fde#migration) · Python、PostgreSQL、MCP**　和主管確認哪些改稿不算新交件，把規則寫進週報。儀表板和 AI 助理共用同一份資料快照。切換報表流程前，逐一比對新舊系統輸出的 24 份 CSV，排除路徑和執行時間後，內容全部一致。
-- **[AdFactory](https://fagemx.github.io/cases/adfactory/?via=home#review) 與 [片場工作檯](https://fagemx.github.io/cases/artbench/?via=fullstack#retake) · 影片製作與審片**　設計師可以單獨重做一段分鏡，保留其他段落的手改稿。審片時圈出的修改意見跟著鏡頭走，前一鏡剪短了，標記仍指向原本的動作。
+我用[兩個 LEFT JOIN](https://github.com/okou-ai/okou/pull/2501/files) 把任務清單的查詢從最多三次減到一次，缺少代理名稱的任務也會保留。
 
-## Arch Skill · 設計審查與測試驗收
+修改用量報表時，[維護者提醒我](https://github.com/okou-ai/okou/pull/2587#issuecomment-3866200019)，兩次查詢結果相同，也可能是重算了兩次。[我改了測試](https://github.com/okou-ai/okou/pull/2587/commits/cde3477128a2d0bcc1056e4359cb5d7106977099)，確認報表真的寫進快取。[我的回覆](https://github.com/okou-ai/okou/pull/2587#issuecomment-3866206265)
 
-[ZeroField](https://github.com/fagemx/ZeroField) 曾把劇本裡的動作和對白併進場名。修正後，再把舊版解析函式載回來跑一次，[新增的 5 個測試全都失敗](https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/docs/verification/spec16a-r16-c1/c1-independent-recheck.md?plain=1#L31-L47)。這樣才知道，測試確實抓得到當初的錯。
+### 個人專案與測試
 
-後來我把這些審查和驗收步驟整理成 **[Arch Skill](https://github.com/fagemx/arch-skill-public)**。其中一道練習取材自影片製作流程。伺服器已經預留點數，網頁卻逾時了。使用者再送一次，後端怎麼認出是同一筆訂單？[中文說明](https://github.com/fagemx/arch-skill-public/blob/main/README.zh-TW.md) · [影片訂單重送的審查範例](https://github.com/fagemx/arch-skill-public/tree/main/evals/retry-review)
+- **Studio Hub · Go、PostgreSQL**　團隊共用一筆影片生成點數。我把預扣點數和建立任務放進[同一筆交易](https://github.com/fagemx/studio-hub-demo/blob/5bf1b1a74592c868f092a2e1bca895f2b4b4e6a2/internal/engine/service.go#L503-L670)，[任務沒建成就不扣點](https://github.com/fagemx/studio-hub-demo/blob/5bf1b1a74592c868f092a2e1bca895f2b4b4e6a2/internal/engine/reservation_approval_test.go#L144-L196)。測試時，我對同一個帳戶[同時送出 50 筆請求](https://github.com/fagemx/studio-hub-demo/blob/5bf1b1a74592c868f092a2e1bca895f2b4b4e6a2/internal/billing/service_test.go#L70-L159)，確認餘額不會透支，帳本也對得上。
+- **SentinelOps · Python、FastAPI**　我讓 AI 維運助理先確認使用者有沒有要求變更，再開單。[本機測試](https://github.com/fagemx/sentinel-ops-demo/blob/69c3c75183a3f69e8cf8ab0970442f4b64b12b02/README.md?plain=1#L19-L29)裡，多開的單從 14 張減到 4 張。逐筆核對時，我發現[同一題連續三輪都填錯了設備](https://fagemx.github.io/cases/sentinel-ops/?via=rd#guard)。使用者指定的是 A，助理卻填了紀錄裡提到的 B。
+- **[ZeroField](https://fagemx.github.io/cases/zerofield/#merge) · Python**　編劇改了台詞，導演還能採用 AI 的運鏡建議。我把整頁的版本檢查改成[逐格比對](https://github.com/fagemx/ZeroField/blob/61fe3c212807288e4b5100559284bbed26886bdb/project_assistant/table_edits.py#L139-L178)，同一格有衝突才請人選。
 
-## 個人專案與測試
+我和 Claude Code、Codex 協作開發，自己審查程式、驗收結果。我把審查方法整理成 [Arch Skill](https://github.com/fagemx/arch-skill-public/blob/main/README.zh-TW.md)，附上[訂單重送的審查範例](https://github.com/fagemx/arch-skill-public/tree/main/evals/retry-review)。
 
-| 專案 | 可以驗證什麼 |
-| --- | --- |
-| [Studio Hub](https://github.com/fagemx/studio-hub-demo) · Go、PostgreSQL | 影片生成任務共用 100 點。同時送出 50 筆請求，每筆要預留 7 點，14 筆成功、36 筆餘額不足，[帳本和錢包都剩 2 點](https://github.com/fagemx/studio-hub-demo/blob/main/internal/billing/service_test.go)。 |
-| [SentinelOps](https://github.com/fagemx/sentinel-ops-demo) · Python、FastAPI | 用 9 道維運問題測本機模型，每題跑 3 輪。加入檢查後，多餘提案從 14 張降到 4 張。助理仍會把變更對象填錯，因此[預設關閉這組規則](https://fagemx.github.io/cases/sentinel-ops/?via=rd#results)。 |
-| [Character Runtime](https://github.com/fagemx/character-runtime-demo) · Python | 互動故事裡的修錶師太早說出謎底。[兩輪離線對話](https://github.com/fagemx/character-runtime-demo/blob/main/demo.py)示範怎麼分開處理「角色知道了什麼」和「玩家找到了什麼」。 |
-
-**其他作品**　[生活助理 knoome](https://fagemx.github.io/cases/knoome/?via=home#delivery) · [《偷看底牌》短片製作](https://fagemx.github.io/cases/channel-studio/?via=creative#coldopen) · [創意技術](https://fagemx.github.io/creative/) · [遊戲開發](https://fagemx.github.io/game-dev/)
-
-**開發工具**　[edda 決策紀錄](https://github.com/fagemx/edda) · [Wusanto 交件驗收](https://github.com/fagemx/wusanto) · [gstack-game 遊戲開發](https://github.com/fagemx/gstack-game)
+[模型微調與採用評估](https://github.com/fagemx/character-runtime-demo/blob/main/EVALUATION.md) · [edda 版本發布](https://github.com/fagemx/edda/releases)
